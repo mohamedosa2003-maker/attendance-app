@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b7d69" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <title>حضور</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">سجل العمل</p>
+          <h1 id="monthTitle"></h1>
+        </div>
+        <button class="icon-button" id="todayButton" aria-label="اليوم">اليوم</button>
+      </header>
+
+      <section class="summary-grid" aria-label="ملخص الشهر">
+        <article class="summary-card"><strong id="presentCount">0</strong><span>حضور</span></article>
+        <article class="summary-card"><strong id="leaveCount">0</strong><span>إجازة</span></article>
+        <article class="summary-card"><strong id="missionCount">0</strong><span>مأمورية</span></article>
+        <article class="summary-card"><strong id="permissionCount">0</strong><span>أذونات</span></article>
+      </section>
+
+      <section class="calendar-card">
+        <div class="calendar-nav">
+          <button class="icon-button" id="prevMonth" aria-label="الشهر السابق">‹</button>
+          <div class="weekdays" aria-hidden="true">
+            <span>س</span><span>ح</span><span>ن</span><span>ث</span><span>ر</span><span>خ</span><span>ج</span>
+          </div>
+          <button class="icon-button" id="nextMonth" aria-label="الشهر التالي">›</button>
+        </div>
+        <div class="calendar-grid" id="calendar"></div>
+      </section>
+
+      <section class="today-card">
+        <div class="today-heading">
+          <div>
+            <p class="eyebrow">اليوم</p>
+            <h2 id="todayDate"></h2>
+          </div>
+          <span class="status-pill" id="todayStatus">لم يُسجل بعد</span>
+        </div>
+        <div class="clock-actions">
+          <button class="clock-button check-in" id="checkInButton">
+            <span>تسجيل الحضور</span>
+            <strong id="checkInTime">--:--</strong>
+          </button>
+          <button class="clock-button check-out" id="checkOutButton">
+            <span>تسجيل الانصراف</span>
+            <strong id="checkOutTime">--:--</strong>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <button class="fab" id="addRecord" aria-label="إضافة سجل">+</button>
+
+    <div class="sheet-backdrop" id="sheetBackdrop" hidden>
+      <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <div class="sheet-header">
+          <div>
+            <p class="eyebrow">سجل يوم العمل</p>
+            <h2 id="sheetTitle">إضافة سجل</h2>
+          </div>
+          <button class="icon-button" id="closeSheet" aria-label="إغلاق">×</button>
+        </div>
+        <label class="field">
+          <span>التاريخ</span>
+          <input type="date" id="recordDate" />
+        </label>
+        <fieldset>
+          <legend>الحالة</legend>
+          <div class="status-options">
+            <label><input type="radio" name="status" value="present" checked /><span>حضور</span></label>
+            <label><input type="radio" name="status" value="leave" /><span>إجازة</span></label>
+            <label><input type="radio" name="status" value="mission" /><span>مأمورية</span></label>
+            <label><input type="radio" name="status" value="permission_morning" /><span>اذن صباحي</span></label>
+            <label><input type="radio" name="status" value="permission_evening" /><span>اذن مسائي</span></label>
+          </div>
+        </fieldset>
+        <div class="time-row">
+          <label class="field"><span>الحضور</span><input type="time" id="recordCheckIn" /></label>
+          <label class="field"><span>الانصراف</span><input type="time" id="recordCheckOut" /></label>
+        </div>
+        <label class="field">
+          <span>ملاحظات</span>
+          <input type="text" id="recordNote" placeholder="اختياري" />
+        </label>
+        <button class="save-button" id="saveRecord">حفظ السجل</button>
+      </section>
+    </div>
+
+    <nav class="bottom-nav" aria-label="التنقل">
+      <button class="nav-item active"><span>⌂</span><strong>الرئيسية</strong></button>
+      <button class="nav-item" id="historyButton"><span>≡</span><strong>السجل</strong></button>
+    </nav>
+
+    <script src="app.js"></script>
+  </body>
+</html>
